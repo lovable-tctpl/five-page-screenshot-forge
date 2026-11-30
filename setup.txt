@@ -1,0 +1,39 @@
+IDEAFLUENCE WEBSITE - RUNNING THE SITE ON YOUR COMPUTER
+=======================================================
+
+No GitHub account is needed.
+
+1. GET THE FILES
+   In Lovable, open Project settings -> Git -> "Download codebase"
+   (or "Download codebase" at the bottom of the file list in Code view).
+   Unzip the downloaded file into a folder, e.g. "ideafluence".
+
+2. INSTALL BUN (one time only)
+   Bun is the tool that runs the site.
+   - Windows (PowerShell):
+       powershell -c "irm bun.sh/install.ps1 | iex"
+   - Mac / Linux (Terminal):
+       curl -fsSL https://bun.sh/install | bash
+   Close and reopen the terminal afterwards.
+   Check it worked:  bun --version
+
+3. INSTALL THE SITE'S PARTS (one time, inside the folder)
+   Open a terminal in the unzipped folder, then run:
+       bun install
+
+4. START THE SITE
+       bun run dev
+   Then open http://localhost:8080 in your browser.
+   Edits to files show up in the browser automatically.
+   Press Ctrl + C in the terminal to stop.
+
+5. MAKE THE FINISHED FILES (optional, for uploading to a web host)
+       bun run build
+   The ready-to-upload pages are in the folder:  dist/client
+   Upload everything inside dist/client to any static web host.
+
+TROUBLESHOOTING
+   - "bun is not recognized": reopen the terminal, or restart the computer.
+   - Port 8080 busy: close other programs using it, then run "bun run dev" again.
+   - Something looks broken: delete the "node_modules" folder and run
+     "bun install" again.
