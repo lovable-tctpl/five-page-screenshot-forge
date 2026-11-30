@@ -39,3 +39,4 @@ use the editor.
 - Use a configurable mailto contact destination and honest unconfigured states; never simulate delivery.
 - Keep future episode and article collections empty until real editorial data is supplied; use reusable coming-soon layouts instead of demo content.
 - Prerender all five public pages with automatic discovery disabled; content is static and identical for every visitor.
+- Hosting is GitHub Pages via .github/workflows/deploy-pages.yml, serving prerendered dist/client; router uses trailingSlash "preserve" so subfolder prerender (/about/index.html) succeeds.
