@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeading, Eyebrow } from "@/components/site/editorial";
+import { PageHeading, Eyebrow, MailLink } from "@/components/site/editorial";
 import { contactHref, pageHead, site } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   component: Contact,
@@ -57,9 +57,12 @@ function Contact() {
             </p>
           </div>
           <div className="mt-9 border-t border-border pt-6">
-            <span className="status">Opening conversations soon</span>
-            <p className="section-intro text-xs">
-              Our contact email and social profiles will be available soon.
+            <span className="status">Direct</span>
+            <p className="mt-3">
+              <MailLink href={`mailto:${site.contactEmail}`}>{site.contactEmail}</MailLink>
+            </p>
+            <p className="section-intro mt-3 text-xs">
+              Social profiles will be available soon.
             </p>
           </div>
         </div>
@@ -112,7 +115,8 @@ function Contact() {
               <Mail /> Compose email <ArrowUpRight />
             </Button>
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-              Email delivery is not configured yet. Messages are not stored or sent by this website.
+              Your email app opens with the message ready to send. Nothing is stored or sent by this
+              website.
             </p>
           </div>
           {notice && (

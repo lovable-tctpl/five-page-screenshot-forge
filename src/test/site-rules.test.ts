@@ -11,7 +11,20 @@ describe("Theme preferences", () => {
     expect(resolveTheme("dark", false)).toBe("dark"));
 });
 describe("Static contact", () => {
-  it("does not fabricate an email address", () => expect(site.contactEmail).toBe(""));
+  it("sends enquiries to the supplied contact destination", () =>
+    expect(site.contactEmail).toBe("ideafluence@trilokcloud.in"));
+  it("composes a mailto to the supplied contact destination", () =>
+    expect(
+      contactHref(
+        site.contactEmail,
+        "A Reader",
+        "reader@example.org",
+        "An idea",
+        "A thoughtful message",
+      ),
+    ).toBe(
+      "mailto:ideafluence@trilokcloud.in?subject=An%20idea&body=A%20thoughtful%20message%0A%0AFrom%3A%20A%20Reader%0AEmail%3A%20reader%40example.org",
+    ));
   it("never composes a send link without a destination", () =>
     expect(
       contactHref("", "A Reader", "reader@example.org", "An idea", "A thoughtful message"),

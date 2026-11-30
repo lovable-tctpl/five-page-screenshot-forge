@@ -39,6 +39,15 @@ export function TextLink({
     </Button>
   );
 }
+export function MailLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Button variant="link" asChild className="px-0 text-xs">
+      <a href={href}>
+        {children} <ArrowUpRight className="ml-2" />
+      </a>
+    </Button>
+  );
+}
 export function Pillars() {
   return (
     <div className="pillar-grid">
