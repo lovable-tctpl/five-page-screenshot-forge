@@ -1,0 +1,71 @@
+export const site = {
+  name: "Ideafluence",
+  tagline: "Ideas. Intelligence. Influence.",
+  contactEmail: "",
+  description:
+    "Ideafluence is an independent media and knowledge platform exploring AI, intelligence, leadership, technology, business and society through thoughtful conversations and perspectives.",
+};
+export const navigation = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/dialogues", label: "Dialogues" },
+  { to: "/insights", label: "Insights" },
+  { to: "/contact", label: "Contact" },
+] as const;
+export const pillars = [
+  [
+    "Intelligence in Practice",
+    "How AI and emerging technologies are built, implemented, deployed and used. What works, what fails and what we learn.",
+  ],
+  [
+    "Leadership & Decisions",
+    "Leadership through change, judgment, strategy, responsibility, transformation and uncertainty.",
+  ],
+  [
+    "Intelligence & Innovation",
+    "Research, technologies, architectures, discoveries and ideas shaping the next wave of innovation.",
+  ],
+  [
+    "Humanity & Intelligence",
+    "Technology, human intelligence, creativity, ethics, society, cognition and identity.",
+  ],
+  [
+    "Intelligence Across Industries",
+    "How AI and emerging technologies are changing BFSI, healthcare, manufacturing, mobility, education, retail, climate, agriculture and more.",
+  ],
+  [
+    "Ideas, Perspectives & Futures",
+    "Contrarian perspectives, philosophical questions, thought experiments, future scenarios and critical thinking.",
+  ],
+] as const;
+export const principles = [
+  "Substance over hype.",
+  "Perspectives over prescriptions.",
+  "Experience over speculation.",
+];
+export function pageHead(title: string, description: string) {
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  };
+}
+export type Theme = "light" | "dark";
+export function resolveTheme(saved: string | null, prefersDark: boolean): Theme {
+  return saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
+}
+export function contactHref(
+  email: string,
+  name: string,
+  reply: string,
+  subject: string,
+  message: string,
+) {
+  if (!email.trim()) return null;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${reply}`)}`;
+}

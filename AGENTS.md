@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,14 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep content in five TanStack leaf routes with a shared root shell; every page needs distinct metadata and consistent navigation.
+- Keep shared content, theme resolution and configurable contact destination in the browser-safe site module; no backend is needed for this static publication.
+- Theme preference is the only locally persisted state; initialize after hydration to keep server and browser markup consistent.
+- Use a configurable mailto contact destination and honest unconfigured states; never simulate delivery.
+- Keep future episode and article collections empty until real editorial data is supplied; use reusable coming-soon layouts instead of demo content.
+- Prerender all five public pages with automatic discovery disabled; content is static and identical for every visitor.
