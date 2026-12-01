@@ -29,8 +29,13 @@ No GitHub account is needed.
 
 5. MAKE THE FINISHED FILES (optional, for uploading to a web host)
        bun run build
+       bun scripts/export-assets.ts
    The ready-to-upload pages are in the folder:  dist/client
    Upload everything inside dist/client to any static web host.
+   The second command copies the photos and logos from Lovable's public
+   asset host into the finished site. GitHub Actions runs it automatically.
+   Keep the Lovable asset host available for future publishing runs;
+   published GitHub pages serve their own copies, not remote image links.
 
 GITHUB PAGES AND THE WEBSITE DOMAIN
    Source: https://github.com/lovable-tctpl/five-page-screenshot-forge

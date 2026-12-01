@@ -40,3 +40,4 @@ use the editor.
 - Keep future episode and article collections empty until real editorial data is supplied; use reusable coming-soon layouts instead of demo content.
 - Prerender all five public pages with automatic discovery disabled; content is static and identical for every visitor.
 - Hosting is GitHub Pages via .github/workflows/deploy-pages.yml; explicitly set Nitro output to dist/client in vite.config.ts and verify all five prerendered pages before upload, because external runners otherwise default to .output/public. Router uses trailingSlash "preserve" so subfolder prerender (/about/index.html) succeeds.
+- Run scripts/export-assets.ts after external builds to copy pointer media from the public Lovable asset host into matching static paths; GitHub Pages cannot serve Lovable's asset proxy, so validate content type and byte size before publishing.
