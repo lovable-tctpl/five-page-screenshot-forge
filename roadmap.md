@@ -1,5 +1,6 @@
 # Ideafluence website
 
+- [x] Update official YouTube and Instagram links in the footer and YouTube on Dialogues; keep unreleased episodes and Spotify coming soon.
 - [x] Establish approved editorial design and imagery.
 - [x] Build Home, About, Dialogues, Insights and Contact.
 - [x] Implement theme preference, mobile navigation and honest mailto contact.

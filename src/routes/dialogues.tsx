@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mic, Headphones, ArrowUpRight } from "lucide-react";
 import { ComingSoon, Eyebrow, PageHeading, TextLink, Pillars } from "@/components/site/editorial";
-import { pageHead } from "@/lib/site";
+import { pageHead, site } from "@/lib/site";
+import { Button } from "@/components/ui/button";
 import conversation from "@/assets/conversation.webp.asset.json";
 export const Route = createFileRoute("/dialogues")({
   component: Dialogues,
@@ -88,9 +89,12 @@ function Dialogues() {
           description="Episodes, guests and conversations will appear here when the series launches."
         />
         <div className="mt-6 flex flex-wrap gap-8 text-xs text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <Mic className="size-4" /> YouTube <span className="text-[9px]">Coming soon</span>
-          </span>
+          <Button asChild variant="link" className="h-auto p-0 text-xs">
+            <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
+              <Mic className="size-4" /> YouTube{" "}
+              <ArrowUpRight className="size-3" aria-hidden="true" />
+            </a>
+          </Button>
           <span className="flex items-center gap-2">
             <Headphones className="size-4" /> Spotify{" "}
             <span className="text-[9px]">Coming soon</span>

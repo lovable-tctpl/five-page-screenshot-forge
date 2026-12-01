@@ -3,6 +3,10 @@ import { contactHref, resolveTheme, site } from "@/lib/site";
 describe("Official social destinations", () => {
   it("uses the supplied LinkedIn company page", () =>
     expect(site.linkedinUrl).toBe("https://www.linkedin.com/company/ideafluence"));
+  it("uses the supplied YouTube channel", () =>
+    expect(site.youtubeUrl).toBe("https://www.youtube.com/@Ideafluence"));
+  it("uses the supplied Instagram profile", () =>
+    expect(site.instagramUrl).toBe("https://www.instagram.com/ideafluence2027/"));
 });
 describe("Theme preferences", () => {
   it("defaults to light without a dark browser preference", () =>

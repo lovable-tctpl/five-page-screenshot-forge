@@ -145,21 +145,29 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </nav>
           <div className="footer-links">
             <span className="footer-title">Find us</span>
-            {["YouTube", "LinkedIn", "Instagram", "Spotify"].map((platform) =>
-              platform === "LinkedIn" ? (
+            {[
+              { label: "YouTube", url: site.youtubeUrl },
+              { label: "LinkedIn", url: site.linkedinUrl },
+              { label: "Instagram", url: site.instagramUrl },
+              { label: "Spotify", url: null },
+            ].map((platform) =>
+              platform.url ? (
                 <a
-                  key={platform}
-                  href={site.linkedinUrl}
+                  key={platform.label}
+                  href={platform.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
                 >
-                  {platform}
+                  {platform.label}
                   <ArrowUpRight className="size-3" aria-hidden="true" />
                 </a>
               ) : (
-                <span key={platform} className="flex items-center gap-2 text-muted-foreground">
-                  {platform}
+                <span
+                  key={platform.label}
+                  className="flex items-center gap-2 text-muted-foreground"
+                >
+                  {platform.label}
                   <span className="text-[8px] uppercase">Coming soon</span>
                 </span>
               ),

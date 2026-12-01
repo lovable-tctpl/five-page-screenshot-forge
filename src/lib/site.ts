@@ -3,6 +3,8 @@ export const site = {
   tagline: "Ideas. Intelligence. Influence.",
   contactEmail: "ideafluence@trilokcloud.in",
   linkedinUrl: "https://www.linkedin.com/company/ideafluence",
+  youtubeUrl: "https://www.youtube.com/@Ideafluence",
+  instagramUrl: "https://www.instagram.com/ideafluence2027/",
   description:
     "Ideafluence is an independent media and knowledge platform exploring AI, intelligence, leadership, technology, business and society through thoughtful conversations and perspectives.",
 };
