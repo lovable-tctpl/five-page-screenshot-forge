@@ -2,6 +2,7 @@ export const site = {
   name: "Ideafluence",
   tagline: "Ideas. Intelligence. Influence.",
   contactEmail: "ideafluence@trilokcloud.in",
+  linkedinUrl: "https://www.linkedin.com/company/ideafluence",
   description:
     "Ideafluence is an independent media and knowledge platform exploring AI, intelligence, leadership, technology, business and society through thoughtful conversations and perspectives.",
 };

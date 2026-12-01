@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { contactHref, resolveTheme, site } from "@/lib/site";
+describe("Official social destinations", () => {
+  it("uses the supplied LinkedIn company page", () =>
+    expect(site.linkedinUrl).toBe("https://www.linkedin.com/company/ideafluence"));
+});
 describe("Theme preferences", () => {
   it("defaults to light without a dark browser preference", () =>
     expect(resolveTheme(null, false)).toBe("light"));
