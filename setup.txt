@@ -32,6 +32,35 @@ No GitHub account is needed.
    The ready-to-upload pages are in the folder:  dist/client
    Upload everything inside dist/client to any static web host.
 
+GITHUB PAGES AND THE WEBSITE DOMAIN
+   Source: https://github.com/lovable-tctpl/five-page-screenshot-forge
+   Publishing: GitHub Actions -> Deploy to GitHub Pages (runs on main updates).
+   Website address: https://ideafluence.in
+   GitHub Pages is enabled, and the custom domain is set to ideafluence.in.
+   The repository is public; anyone can read its source code.
+
+   In GoDaddy, open ideafluence.in -> DNS -> Manage DNS.
+   Set these website records (TTL: default or 1 hour):
+       Type   Name   Value
+       A      @      185.199.108.153
+       A      @      185.199.109.153
+       A      @      185.199.110.153
+       A      @      185.199.111.153
+       CNAME  www    lovable-tctpl.github.io
+   Replace conflicting website A/AAAA records for @ and records for www.
+   Keep email MX, SPF, DKIM, DMARC and unrelated records unchanged.
+   If GoDaddy says DNS is managed elsewhere, make these changes at the
+   provider named by the domain's nameservers, not in GoDaddy.
+   Do not use domain forwarding or change nameservers for this setup.
+   Do not add wildcard records.
+
+   After saving, open the GitHub repository -> Settings -> Pages.
+   Wait for the domain DNS check and certificate to finish, then enable
+   "Enforce HTTPS" when available. DNS changes can take up to 24 hours.
+   The website is not confirmed live until publishing and DNS both succeed.
+   To protect against domain takeover, use GitHub profile Settings -> Pages
+   -> Add a domain and add the unique TXT verification record GitHub shows.
+
 TROUBLESHOOTING
    - "bun is not recognized": reopen the terminal, or restart the computer.
    - Port 8080 busy: close other programs using it, then run "bun run dev" again.

@@ -10,6 +10,14 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Keep the static output path identical in Lovable and on GitHub's runner.
+  nitro: {
+    output: {
+      dir: "dist",
+      serverDir: "dist/server",
+      publicDir: "dist/client",
+    },
+  },
   tanstackStart: {
     pages: [
       { path: "/" },
