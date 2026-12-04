@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contactHref, resolveTheme, site } from "@/lib/site";
+import { shouldTrackHost } from "@/lib/analytics";
 describe("Official social destinations", () => {
   it("uses the supplied LinkedIn company page", () =>
     expect(site.linkedinUrl).toBe("https://www.linkedin.com/company/ideafluence"));
@@ -48,5 +49,21 @@ describe("Static contact", () => {
     expect(href).toBe(
       "mailto:editor@example.org?subject=AI%20%26%20society&body=A%20thoughtful%20message%0A%0AFrom%3A%20A%20Reader%0AEmail%3A%20reader%40example.org",
     );
+  });
+});
+
+
+describe("visitor tracking", () => {
+  it("counts visits on the public website", () => {
+    expect(shouldTrackHost("ideafluence.in")).toBe(true);
+    expect(shouldTrackHost("www.ideafluence.in")).toBe(true);
+  });
+  it("never counts local runs or editing previews", () => {
+    expect(shouldTrackHost("localhost")).toBe(false);
+    expect(shouldTrackHost("127.0.0.1")).toBe(false);
+    expect(shouldTrackHost("id-preview--5ec886d2.lovable.app")).toBe(false);
+  });
+  it("has a Google Analytics measurement ID for independent builds", () => {
+    expect(site.analyticsMeasurementId).toMatch(/^G-[A-Z0-9]+$/);
   });
 });

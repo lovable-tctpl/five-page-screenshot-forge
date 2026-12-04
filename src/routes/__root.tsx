@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { startAnalytics } from "@/lib/analytics";
 import { SiteShell } from "@/components/site/shell";
 
 function NotFoundComponent() {
@@ -120,6 +121,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    startAnalytics();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

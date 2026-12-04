@@ -12,3 +12,4 @@
 - [x] Verify static photo and logo export for independent GitHub hosting using all four real public assets; 11 tests passed.
 - [ ] Complete ideafluence.in connection; GitHub domain configured, awaits GoDaddy website records and HTTPS certificate.
 - [ ] Header mark awaits a true vector or larger PNG; supplied file is a 232x195 JPEG inside an SVG, softer than the current board crops.
+- [x] Add Google Analytics visitor tracking (visits, geography, devices, sources) for the public site; previews and local runs excluded.

@@ -5,6 +5,11 @@ export const site = {
   linkedinUrl: "https://www.linkedin.com/company/ideafluence",
   youtubeUrl: "https://www.youtube.com/@Ideafluence",
   instagramUrl: "https://www.instagram.com/ideafluence2027/",
+  // Public Google Analytics measurement ID. The connected value wins inside Lovable; the
+  // literal keeps the independent GitHub build tracking, where that variable is not set.
+  analyticsMeasurementId:
+    (import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY"] as string | undefined) ||
+    "G-YR6P15R1F9",
   description:
     "Ideafluence is an independent media and knowledge platform exploring AI, intelligence, leadership, technology, business and society through thoughtful conversations and perspectives.",
 };
