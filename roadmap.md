@@ -7,7 +7,8 @@
 - [x] Verify desktop, tablet, mobile, navigation, theme and validation.
 - [x] Contact destination set to ideafluence@trilokcloud.in.
 - [x] Favicon set from supplied logo-dark.svg (mark on Deep Indigo, 64x64).
-- [x] Make lovable-tctpl/five-page-screenshot-forge public and enable GitHub Pages.
+- [x] Make lovable-tctpl/ideafluence.in public and enable GitHub Pages.
+- [x] Rename the GitHub repository to ideafluence.in and update documentation references.
 - [x] GitHub Pages deployment confirmed live.
 - [x] Verify static photo and logo export for independent GitHub hosting using all four real public assets; 11 tests passed.
 - [x] ideafluence.in serves the site over HTTPS (home and /about/ return 200).

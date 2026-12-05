@@ -38,7 +38,7 @@ No GitHub account is needed.
    published GitHub pages serve their own copies, not remote image links.
 
 GITHUB PAGES AND THE WEBSITE DOMAIN
-   Source: https://github.com/lovable-tctpl/five-page-screenshot-forge
+   Source: https://github.com/lovable-tctpl/ideafluence.in
    Publishing: GitHub Actions -> Deploy to GitHub Pages (runs on main updates).
    Website address: https://ideafluence.in
    GitHub Pages is enabled, and the custom domain is set to ideafluence.in.

@@ -1,10 +1,12 @@
-# Five Page Screenshot Forge
+# Ideafluence
 
 Implement exactly the screenshot and nothing else
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://five-page-screenshot-forge.lovable.app
+**Live website**: https://ideafluence.in
+
+**GitHub repository**: https://github.com/lovable-tctpl/ideafluence.in
 
 ## Build with Lovable
 
